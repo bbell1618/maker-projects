@@ -90,7 +90,7 @@ tray = ("tray", teal, (0, 0, 0))
 pos = SLOT+GAP+TOWER
 upright = ("tower", red, (0, pos, BASE-SEAT), 90)
 views = {
-    "iso": ((.63, -1, .93), [tray, upright, ("guard", gold, (0, pos-DECK, BASE-SEAT), 90)]),
+    "iso": ((1, -1, 1), [tray, upright, ("guard", gold, (0, pos-DECK, BASE-SEAT), 90)]),
     "chute": ((-.38, -1, .83), [tray, upright]),
     "closed": ((-.65, -1, 1.1), [tray, ("tower", red, (0, L, BASE+TOWER), 180),
                                   ("guard", gold, (0, L, BASE+PANEL), 180)]),

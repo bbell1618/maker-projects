@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 514" role="img" aria-labelledby="title desc">
+  <title id="title">Sensor box wiring</title>
+  <desc id="desc">The ESP32 supplies 3.3 volts to three modules. SDA and SCL run to both I2C devices. PIR output goes to GPIO27.</desc>
+  <rect width="960" height="514" fill="#f3f6f8"/>
+  <g fill="#133949">
+    <rect x="40" y="80" width="250" height="376" rx="15"/>
+    <rect x="665" y="80" width="255" height="126" rx="15"/>
+    <rect x="665" y="231" width="255" height="126" rx="15"/>
+    <rect x="665" y="382" width="255" height="74" rx="15"/>
+  </g>
+  <g font-family="sans-serif" font-size="18" fill="#fff">
+    <text x="40" y="47" font-weight="bold" font-size="24" fill="#133949">Sensor box  /  shared I²C bus</text>
+    <text x="64" y="120" font-weight="bold">ESP32 DevKit</text>
+    <text x="64" y="150">5 V via USB</text>
+    <g text-anchor="end">
+      <text x="267" y="189">3V3</text><text x="267" y="224">GND</text>
+      <text x="267" y="281">GPIO21 · SDA</text><text x="267" y="316">GPIO22 · SCL</text>
+      <text x="267" y="435">GPIO27 · IN</text>
+    </g>
+    <text x="690" y="110">VCC</text><text x="690" y="137">GND</text>
+    <text x="690" y="164">SDA</text><text x="690" y="191">SCL</text>
+    <text x="690" y="261">VCC</text><text x="690" y="288">GND</text>
+    <text x="690" y="315">SDA</text><text x="690" y="342">SCL</text>
+    <text x="690" y="406">VCC</text><text x="690" y="427">GND</text>
+    <text x="690" y="448">OUT</text>
+    <g text-anchor="end" font-weight="bold">
+      <text x="898" y="137">SHT31</text><text x="898" y="164">0x44</text>
+      <text x="898" y="288">BH1750</text><text x="898" y="315">0x23</text>
+      <text x="898" y="427">AM312</text>
+    </g>
+    <text x="40" y="493" fill="#133949">Dots mark junctions. All signal levels and I²C pull-ups use 3.3 V.</text>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path d="M290 183H350 M665 104H350V400H665 M350 255H665" stroke="#ce4b35"/>
+    <path d="M290 218H417 M665 131H417V421H665 M417 282H665" stroke="#526174"/>
+    <path d="M290 275H511 M665 158H511V309H665" stroke="#178475"/>
+    <path d="M290 310H592 M665 185H592V336H665" stroke="#be7900"/>
+    <path d="M290 429H320V442H665" stroke="#7951b8"/>
+  </g>
+  <g fill="#ce4b35"><circle cx="350" cy="183" r="6"/><circle cx="350" cy="255" r="6"/></g>
+  <g fill="#526174"><circle cx="417" cy="218" r="6"/><circle cx="417" cy="282" r="6"/></g>
+  <circle cx="511" cy="275" r="6" fill="#178475"/><circle cx="592" cy="310" r="6" fill="#be7900"/>
+</svg>

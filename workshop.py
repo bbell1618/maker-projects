@@ -1,5 +1,5 @@
 """Common CAD, export validation and orthographic studio rendering (mm)."""
-from pathlib import Path
+from itertools import combinations
 
 import cadquery as cq
 from embreex.mesh_construction import TriangleMesh
@@ -87,19 +87,34 @@ def check_solid(part):
 def export(part, path):
     print(path, end="  ", flush=True)
     volume = check_solid(part)
-    step, stl = (str(path.with_suffix(ext)) for ext in (".step", ".stl"))
+    step, stl = (str(path) + ext for ext in (".step", ".stl"))
     cq.exporters.export(part, step)
     restored = check_solid(cq.importers.importStep(step))
     if not np.isclose(volume, restored, rtol=1e-5):
         raise ValueError("STEP volume changed")
     part.val().exportStl(stl, tolerance=.018, angularTolerance=.09, relative=False)
     mesh = trimesh.load_mesh(stl)
-    if not mesh.is_volume or mesh.body_count != 1 or not mesh.is_watertight:
+    if not (mesh.is_volume and mesh.body_count == 1 and mesh.is_watertight
+            and mesh.nondegenerate_faces().all()):
         raise ValueError("STL must be a single closed, consistently wound volume")
     if max(mesh.extents[:2]) > 220.00001 or not np.isclose(mesh.volume, volume, rtol=.005):
         raise ValueError("STL size or volume mismatch")
     print(f"{mesh.extents.round(2)} mm, shortest wall probe {thickness(mesh):.3f} mm", flush=True)
     return mesh
+
+
+def check_assembly(parts, layout):
+    """Use exact CAD booleans to reject overlapping volumes in posed views."""
+    placed = {}
+    for key, color, offset, *angle in layout:
+        shape = parts[key].solids().val()
+        if angle:
+            shape = shape.rotate((0, 0, 0), (1, 0, 0), angle[0])
+        placed[key] = shape.translate(offset)
+    for a, b in combinations(placed, 2):
+        overlap = placed[a].intersect(placed[b]).Volume()
+        if overlap > 1e-5:
+            raise ValueError(f"{a} and {b} overlap by {overlap:.3f} mm³")
 
 
 def unit(v):

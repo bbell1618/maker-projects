@@ -37,5 +37,5 @@ for sign in (1, -1):
 
 parts = dict(case=case, lid=lid)
 body = ("case", "#216476", (0, 0, 0))
-views = {"iso": ((1, -1.5, 1.38), [body, ("lid", "#ece4cc", (0, D, H+T), 180)]),
+views = {"iso": ((1, -1, 1), [body, ("lid", "#ece4cc", (0, D, H+T), 180)]),
          "exploded": ((1, -1.5, 1.2), [body, ("lid", "#ece4cc", (0, D, H+T+33), 180)])}

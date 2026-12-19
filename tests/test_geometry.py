@@ -24,3 +24,12 @@ class GeometryTests(unittest.TestCase):
     def test_disconnected(self):
         with self.assertRaises(ValueError):
             check_solid(block(0, 0, 0, 3, 3, 3).union(block(5, 0, 0, 3, 3, 3)))
+
+    def test_interference(self):
+        from workshop import check_assembly
+        cube = block(0, 0, 0, 2, 2, 2)
+        parts = dict(a=cube, b=cube)
+        fixed = ("a", "#fff", (0, 0, 0))
+        check_assembly(parts, [fixed, ("b", "#fff", (2, 0, 0))])
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            check_assembly(parts, [fixed, ("b", "#fff", (1, 0, 0))])

@@ -39,5 +39,5 @@ def cap(units, novelty=False):
 parts = {"1u": cap(1), "1_25u": cap(1.25), "2u": cap(2), "heart": cap(1, True)}
 layout = [("1u", "#62bdb4", (-24, 12, 0)), ("1_25u", "#ffbb5a", (1, 12, 0)),
           ("heart", "#fa735f", (26, 12, 0)), ("2u", "#42638e", (0, -12, 0))]
-views = {"iso": ((.55, -1, 1.1), layout),
+views = {"iso": ((1, -1, 1), layout),
          "sockets": ((.25, -1, 1.7), [(k, c, pos, 180) for k, c, pos in layout])}

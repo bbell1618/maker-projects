@@ -61,4 +61,4 @@ def cutter(file, size=SIZE, edge=EDGE, height=HEIGHT, grip=GRIP, flange=FLANGE):
 parts = {file.stem: cutter(file) for file in sorted(Path(__file__).with_name("outlines").glob("*.svg"))}
 colors = ["#f08065", "#585ea1", "#1fae96"]
 layout = [(key, colors[i % 3], ((i % 2)*102, (i//2)*106, 0)) for i, key in enumerate(parts)]
-views = {"iso": ((.65, -1, 1.65), layout)}
+views = {"iso": ((1, -1, 1), layout)}

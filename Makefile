@@ -1,6 +1,10 @@
-.PHONY: all test firmware
-all: test
-	python build.py
+PROJECTS := smart-candle sensor-box keycaps cookie-cutters book-dice-box
+.PHONY: all test firmware $(PROJECTS)
+all: $(PROJECTS)
+	python -m unittest discover -s tests
+
+$(PROJECTS):
+	python build.py $@
 
 test:
 	python -m unittest discover -s tests

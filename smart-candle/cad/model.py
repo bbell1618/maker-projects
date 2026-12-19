@@ -49,4 +49,4 @@ def layout(g):
             ("flame", "#ff9721", (0, 0, lid-7+g))]
 
 
-views = {"iso": ((.7, -1, .64), layout(0)), "exploded": ((.7, -1, .52), layout(21))}
+views = {"iso": ((1, -1, 1), layout(0)), "exploded": ((.7, -1, .52), layout(21))}

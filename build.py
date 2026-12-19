@@ -3,7 +3,7 @@ import runpy
 import sys
 from pathlib import Path
 
-from workshop import export, render
+from workshop import check_assembly, export, render
 
 
 def build(project):
@@ -13,6 +13,7 @@ def build(project):
     model = runpy.run_path(str(cad / "model.py"))
     parts = {key: export(part, dest / key) for key, part in model["parts"].items()}
     for name, (eye, layout) in model["views"].items():
+        check_assembly(model["parts"], layout)
         render(cad / f"{name}.png", [(parts[k], *args) for k, *args in layout], eye)
 
 
