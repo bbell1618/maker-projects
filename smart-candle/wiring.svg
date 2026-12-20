@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 710" role="img" aria-labelledby="title desc">
+  <title id="title">Hearth charging, battery sensing and LED drive</title>
+  <desc id="desc">Qi receiver to charger and 3.3 volt buck boost. Cell positive feeds a divided ADC input. ESP32 drives two low-side MOSFETs.</desc>
+  <rect width="1100" height="710" fill="#fcf6ec"/>
+  <g fill="#213e50">
+    <rect x="36" y="78" width="208" height="100" rx="14"/>
+    <rect x="315" y="78" width="178" height="100" rx="14"/>
+    <rect x="558" y="78" width="230" height="150" rx="14"/>
+    <rect x="843" y="78" width="219" height="100" rx="14"/>
+    <rect x="558" y="284" width="230" height="84" rx="14"/>
+    <rect x="36" y="300" width="210" height="269" rx="14"/>
+  </g>
+  <g font-family="sans-serif" font-size="19" fill="#213e50">
+    <g font-size="26" font-weight="bold">
+      <text x="36" y="46">Hearth  /  power path and control</text>
+    </g>
+    <g fill="#fff" text-anchor="middle">
+      <text x="140" y="109" font-weight="bold">Qi transmitter</text>
+      <text x="140" y="139">5 V USB input</text><text x="140" y="163">Dock only</text>
+      <text x="404" y="119" font-weight="bold">Qi receiver</text><text x="404" y="148">5 V out</text>
+      <text x="673" y="108" font-weight="bold">BQ24074</text>
+      <text x="673" y="137">IN+  →  SYS / OUT</text>
+      <text x="673" y="171">Power path</text>
+      <text x="673" y="210">BAT+             TS</text>
+      <text x="952" y="114" font-weight="bold">Buck-boost</text>
+      <text x="952" y="147">IN  →  3.3 V</text>
+      <text x="673" y="319" font-weight="bold">Protected 1S pack</text>
+      <text x="673" y="348">LiPo + NTC</text>
+      <text x="141" y="338" font-weight="bold">ESP32 DevKit</text>
+      <text x="141" y="371">3V3 supply</text>
+      <text x="141" y="423">GPIO34 · ADC1</text>
+      <text x="141" y="489">GPIO25 · warm</text>
+      <text x="141" y="538">GPIO26 · amber</text>
+    </g>
+    <g stroke-width="4" fill="none" stroke-linejoin="round">
+      <path d="M244 129H315" stroke="#ae772a" stroke-dasharray="6 6"/>
+      <path d="M493 129H558 M788 129H843 M615 228V284 M615 256H452V277" stroke="#c04733"/>
+      <path d="M736 228V284" stroke="#9c6a22"/>
+      <path d="M952 178V251H1062 M952 251V389 M843 251H952" stroke="#c04733"/>
+      <path d="M141 300V246H239" stroke="#c04733"/>
+      <path d="M452 337V418H246" stroke="#207b78"/>
+      <path d="M452 418V458 M452 518V590 M346 418V473 M327 473H365 M327 485H365 M346 485V590" stroke="#526174"/>
+      <path d="M246 483H280V635H546 M246 532H269V666H546" stroke="#207b78"/>
+      <path d="M952 389V403 M952 448V467 M952 509V529 M952 576V590 M845 553H879" stroke="#526174"/>
+    </g>
+    <g fill="#fff" stroke="#526174" stroke-width="2.5">
+      <rect x="434" y="277" width="36" height="60"/><rect x="434" y="458" width="36" height="60"/>
+      <rect x="891" y="403" width="122" height="45" rx="5"/>
+      <rect x="891" y="467" width="122" height="42" rx="5"/>
+      <rect x="879" y="529" width="146" height="47" rx="5"/>
+    </g>
+    <text x="610" y="472" font-weight="bold">LED stage × 2</text>
+    <text x="610" y="502">Anode up, drain below</text>
+    <text x="584" y="557">GPIO → 100 ohm → gate</text>
+    <text x="584" y="589">100 kohm gate to GND</text>
+    <text x="952" y="432" text-anchor="middle">R LED</text>
+    <text x="952" y="495" text-anchor="middle">LED</text>
+    <text x="952" y="559" text-anchor="middle">N-MOSFET</text>
+    <text x="324" y="314">100 kohm</text><text x="479" y="496">100 kohm</text>
+    <text x="361" y="455">100 nF</text>
+    <text x="246" y="252" fill="#aa382c">3V3</text><text x="1009" y="238" fill="#aa382c">3V3</text>
+    <text x="331" y="612">GND</text><text x="429" y="612">GND</text><text x="930" y="612">GND</text>
+    <text x="560" y="641">Warm white · 82 ohm</text><text x="560" y="672">Amber · 180 ohm</text>
+    <text x="36" y="695" font-size="17">Join all candle grounds, including pack − and MOSFET sources. The dock is electrically isolated.</text>
+  </g>
+  <circle cx="615" cy="256" r="6" fill="#c04733"/><circle cx="952" cy="251" r="6" fill="#c04733"/>
+  <circle cx="346" cy="418" r="6" fill="#207b78"/><circle cx="452" cy="418" r="6" fill="#207b78"/>
+</svg>
